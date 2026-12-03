@@ -8,4 +8,5 @@ CONFIG = {
  '9': dict(land=[dict(t=70/60, id=2, amp=9, dur=0.4), dict(t=252/60, id=3, amp=11, dur=0.5)]),
  '10': dict(land=[dict(t=610/60, id=10, amp=9, dur=0.45)]),
  '12': dict(land=[dict(t=71/60, id=1, amp=12, dur=0.5), dict(t=66/60, id=2, amp=0, dur=0.01), dict(t=70/60, id=3, amp=0, dur=0.01), dict(t=435/60, id=2, amp=9, dur=0.45)]),
+ '3': dict(run=[dict(t0=2.40, t1=3.66, id=2, rate=3.0)]),
 }
