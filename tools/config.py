@@ -11,4 +11,5 @@ CONFIG = {
  '3': dict(run=[dict(t0=2.40, t1=3.66, id=2, rate=3.0)]),
  '4': dict(run=[dict(t0=8.27, t1=9.50, id=3, rate=3.0)]),
  '8': dict(run=[dict(t0=1.30, t1=3.50, id=7, rate=3.0)]),
+ '11': dict(run=[dict(t0=2.00, t1=3.40, id=3, rate=2.5, scale=0.9)]),
 }
