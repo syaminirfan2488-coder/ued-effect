@@ -6,4 +6,5 @@ CONFIG = {
  '1': dict(land=[dict(t=79/60, id=1, amp=10, dur=0.45)]),
  '2': dict(land=[dict(t=43/60, id=1, amp=10, dur=0.45)]),
  '9': dict(land=[dict(t=70/60, id=2, amp=9, dur=0.4), dict(t=252/60, id=3, amp=11, dur=0.5)]),
+ '10': dict(land=[dict(t=610/60, id=10, amp=9, dur=0.45)]),
 }
