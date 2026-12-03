@@ -226,7 +226,7 @@ def main(clip):
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', f'{w}x{h}',
                             '-framerate', '60', '-i', '-', '-i', src, '-map', '0:v', '-map', '1:a?', '-c:a', 'copy',
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high',
-                            '-pix_fmt', 'yuv420p', *tags, '-movflags', '+faststart', '-shortest',
+                            '-pix_fmt', 'yuv420p', *tags, '-movflags', '+faststart',
                             f'{SCR}/render_tmp_{clip}.mp4'], stdin=subprocess.PIPE)
     fsz = w * h * 3 // 2
     cam = CamTracker()
