@@ -286,7 +286,7 @@ def main(clip):
                     for _ in range(nem):
                         ex = fx - direction * ph * rng.uniform(0.02, 0.08)
                         parts.emit(ex + rng.normal(0, ph * 0.02), gy - rng.uniform(0, ph * 0.04),
-                                   -direction * (rng.uniform(0.1, 0.45) * abs(vx_run) + rng.uniform(0.2, 0.6) * ph) + rng.normal(0, ph * 0.08),
+                                   -direction * (rng.uniform(0.03, 0.18) * abs(vx_run) + rng.uniform(0.05, 0.2) * ph) + rng.normal(0, ph * 0.06),
                                    -rng.uniform(0.1, 0.3) * ph,
                                    r0=ph * 0.08 * s, r1=ph * rng.uniform(0.3, 0.5) * s,
                                    life=rng.uniform(0.9, 1.5), a=rng.uniform(0.12, 0.22) * rcfg.get('alpha', 1.0),
