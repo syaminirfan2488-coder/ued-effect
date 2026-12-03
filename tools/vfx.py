@@ -50,15 +50,15 @@ def person_masks(seg_model, Y, U, V, scale):
     h, w = Y.shape
     yuv = np.concatenate([Y.reshape(-1), U.reshape(-1), V.reshape(-1)]).reshape(h * 3 // 2, w)
     bgr = cv2.cvtColor(yuv, cv2.COLOR_YUV2BGR_I420)
-    r = seg_model.predict(bgr, imgsz=960, classes=[0], conf=0.25, verbose=False, retina_masks=False)[0]
+    r = seg_model.predict(bgr, imgsz=1280, classes=[0], conf=0.25, verbose=False, retina_masks=True)[0]
     hw = (h // 2, w // 2)
     m = np.zeros(hw, np.float32)
     if r.masks is not None:
-        for mm in r.masks.data.cpu().numpy():
-            m = np.maximum(m, cv2.resize(mm.astype(np.float32), (hw[1], hw[0]), interpolation=cv2.INTER_LINEAR))
-    m = (m > 0.5).astype(np.float32)
-    m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=2)
-    m = cv2.GaussianBlur(m, (0, 0), 1.5)
+        full = r.masks.data.cpu().numpy().max(axis=0).astype(np.float32)        # full-res, tight to body
+        m = cv2.resize(full, (hw[1], hw[0]), interpolation=cv2.INTER_AREA)
+    # slight erosion so dust can meet the silhouette without a dark gap, then soft 1px feather
+    m = cv2.erode(m, np.ones((3, 3), np.uint8), iterations=1)
+    m = cv2.GaussianBlur(m, (0, 0), 0.8)
     return m
 
 class CamTracker:
